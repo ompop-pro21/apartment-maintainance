@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f4f0ec; border-left: 4px solid black; }
+::-webkit-scrollbar-thumb { background: black; }
+
+.table-neo {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.table-neo th {
+  border-bottom: 4px solid black;
+  padding: 0.75rem 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+.table-neo td {
+  border-bottom: 2px dashed #d1d5db;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.table-neo tr:hover td {
+  background-color: #fef2f2;
+}
+.table-neo tr:last-child td {
+  border-bottom: none;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: popIn 0.2s ease-out forwards; }
